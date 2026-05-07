@@ -21,6 +21,7 @@ public class SzczegolyActivity extends AppCompatActivity {
     private int time = 60;
     private int indexCwiczenia;
     private Cwiczenie cwiczenie;
+    private CountDownTimer countDownTimer;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,7 +50,7 @@ public class SzczegolyActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startBtn.setEnabled(false);
-                new CountDownTimer(time * 1000, 1000){
+                countDownTimer = new CountDownTimer(time * 1000, 1000){
                     @Override
                     public void onTick(long millisUntilFinished) {
                         int sekundy = (int) millisUntilFinished / 1000;
@@ -66,6 +67,10 @@ public class SzczegolyActivity extends AppCompatActivity {
         resetBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if(countDownTimer != null){
+                    countDownTimer.cancel();
+                }
+                startBtn.setEnabled(true);
                 time = 60;
                 timer.setText(String.valueOf(time));
             }

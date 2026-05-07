@@ -1,6 +1,8 @@
 package com.example.asystenttreningow;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -16,8 +18,9 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
     private ArrayList<Cwiczenie> cwiczenia;
     private ListView listViewCwiczenia;
-    private Button dodajCwiczeniebtn;
+    private Button dodajCwiczenieBtn;
     private EditText nazwaInput, opisInput;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,14 +28,37 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         listViewCwiczenia = findViewById(R.id.listViewCwiczenia);
-        dodajCwiczeniebtn = findViewById(R.id.dodajCwiczenieBtn);
+        dodajCwiczenieBtn = findViewById(R.id.dodajCwiczenieBtn);
         nazwaInput = findViewById(R.id.nazwaInput);
         opisInput = findViewById(R.id.opisInput);
+
+        cwiczenia = RepozytoriumCwiczen.zwrocCwiczenia();
+
+        ArrayAdapter<Cwiczenie> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_1,
+                cwiczenia
+        );
+        listViewCwiczenia.setAdapter(adapter);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        dodajCwiczenieBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String nazwa = nazwaInput.getText().toString();
+                String opis = opisInput.getText().toString();
+
+                RepozytoriumCwiczen.dodajCwiczenie(new Cwiczenie(nazwa, opis));
+
+                adapter.notifyDataSetChanged();
+                nazwaInput.setText("");
+                opisInput.setText("");
+            }
         });
     }
 }

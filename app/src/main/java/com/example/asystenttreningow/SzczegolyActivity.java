@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class SzczegolyActivity extends AppCompatActivity {
 
     private TextView timer, nazwaCwiczenia, opisCwiczenia;
-    private Button startBtn, resetBtn;
+    private Button startBtn, resetBtn, powrotBtn;
     private int time = 60;
     private int indexCwiczenia;
     private Cwiczenie cwiczenie;
@@ -33,6 +33,8 @@ public class SzczegolyActivity extends AppCompatActivity {
         opisCwiczenia = findViewById(R.id.OpisCwiczenia);
         startBtn = findViewById(R.id.StartBtn);
         resetBtn = findViewById(R.id.ResetBtn);
+        powrotBtn = findViewById(R.id.powrotBtn);
+
         timer.setText(String.valueOf(time));
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -73,6 +75,12 @@ public class SzczegolyActivity extends AppCompatActivity {
                 startBtn.setEnabled(true);
                 time = 60;
                 timer.setText(String.valueOf(time));
+            }
+        });
+        powrotBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
             }
         });
     }

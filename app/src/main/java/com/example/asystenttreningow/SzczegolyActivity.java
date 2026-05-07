@@ -12,11 +12,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class SzczegolyActivity extends AppCompatActivity {
 
     private TextView timer, nazwaCwiczenia, opisCwiczenia;
     private Button startBtn, resetBtn;
     private int time = 60;
+    private int indexCwiczenia;
+    private Cwiczenie cwiczenie;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,6 +39,11 @@ public class SzczegolyActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        indexCwiczenia = getIntent().getIntExtra("INDEX",0);
+        cwiczenie = RepozytoriumCwiczen.zwrocCwiczenia().get(indexCwiczenia);
+        nazwaCwiczenia.setText(cwiczenie.getNazwa());
+        opisCwiczenia.setText(cwiczenie.getOpis());
 
         startBtn.setOnClickListener(new View.OnClickListener() {
             @Override

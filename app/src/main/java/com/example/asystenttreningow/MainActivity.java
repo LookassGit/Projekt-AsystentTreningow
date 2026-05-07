@@ -1,5 +1,7 @@
 package com.example.asystenttreningow;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -69,6 +71,18 @@ public class MainActivity extends AppCompatActivity {
 
                 adapter.notifyDataSetChanged();
                 return true;
+            }
+        });
+
+        listViewCwiczenia.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                view.setBackgroundColor(Color.GRAY);
+
+                Intent intent = new Intent(MainActivity.this, SzczegolyActivity.class);
+                intent.putExtra("INDEX", position);
+
+                startActivity(intent);
             }
         });
     }

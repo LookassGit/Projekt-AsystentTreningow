@@ -2,6 +2,7 @@ package com.example.asystenttreningow;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -58,6 +59,16 @@ public class MainActivity extends AppCompatActivity {
                 adapter.notifyDataSetChanged();
                 nazwaInput.setText("");
                 opisInput.setText("");
+            }
+        });
+
+        listViewCwiczenia.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                RepozytoriumCwiczen.usunCwiczenie(position);
+
+                adapter.notifyDataSetChanged();
+                return true;
             }
         });
     }

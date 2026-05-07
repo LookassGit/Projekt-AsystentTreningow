@@ -21,4 +21,7 @@ public class RepozytoriumCwiczen {
     public static void dodajCwiczenie(Cwiczenie cwiczenie){
         cwiczenia.add(cwiczenie);
     }
+    public static void usunCwiczenie(int index){
+        cwiczenia.remove(index);
+    }
 }
